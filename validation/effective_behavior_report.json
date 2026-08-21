@@ -1,0 +1,33 @@
+{
+  "available": true,
+  "mechanism_pair": "B1_vs_B6",
+  "paired_rows": 20000,
+  "equivalent_rows": 18702,
+  "fields": {
+    "deadline_outcomes": {
+      "identical_rows": 20000,
+      "paired_rows": 20000,
+      "all_identical": true
+    },
+    "completion_times": {
+      "identical_rows": 18702,
+      "paired_rows": 20000,
+      "all_identical": false
+    },
+    "pto_counts": {
+      "identical_rows": 20000,
+      "paired_rows": 20000,
+      "all_identical": true
+    },
+    "retransmitted_bytes": {
+      "identical_rows": 20000,
+      "paired_rows": 20000,
+      "all_identical": true
+    }
+  },
+  "selected_recovery_segments": {
+    "available": false,
+    "all_identical": null,
+    "reason": "Historical full CSV did not store selected recovery segment fingerprints; B6 is removed rather than retained as a behavioural baseline."
+  }
+}

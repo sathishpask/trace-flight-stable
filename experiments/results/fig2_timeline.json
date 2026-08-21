@@ -1,0 +1,589 @@
+{
+  "p0": {
+    "duration": 102.05680346659796,
+    "deadline_met": true,
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_0_0",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 50.59977417605518,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_1",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 51.55977417605518,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_2",
+        "p_type": "Handshake",
+        "size": 1020,
+        "purpose": "original"
+      },
+      {
+        "time": 101.12751517522638,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_1",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 102.05680346659796,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_2",
+        "p_type": "Handshake",
+        "size": 1020
+      },
+      {
+        "time": 102.05680346659796,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_3",
+        "p_type": "ACK",
+        "size": 120
+      }
+    ]
+  },
+  "p2_def": {
+    "duration": 490.3786928378497,
+    "deadline_met": false,
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_0_0",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 50.59977417605518,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_1",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 51.55977417605518,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_2",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 52.51977417605518,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_3",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 99.73639064020279,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_3",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 101.12751517522638,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_1",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 101.12751517522638,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_4",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 102.20080346659796,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_2",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 127.20080346659796,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_5",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 150.6811184648634,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_6",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 151.6411184648634,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_7",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 152.60111846486342,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_8",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 153.56111846486343,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_9",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 154.52111846486343,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_10",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 155.48111846486344,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_11",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 156.44111846486345,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_12",
+        "p_type": "Handshake",
+        "size": 100,
+        "purpose": "original"
+      },
+      {
+        "time": 202.80725521984175,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_11",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 202.877386408473,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_7",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 202.877386408473,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_13",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 203.28270973186008,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_6",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 204.17697395289144,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_8",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 204.17697395289144,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_14",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 206.8105590158656,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_10",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 208.70462942831207,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_12",
+        "p_type": "Handshake",
+        "size": 100
+      },
+      {
+        "time": 208.70462942831207,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_15",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 320.6811184648634,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_16",
+        "p_type": "Handshake",
+        "size": 958,
+        "purpose": "retransmission"
+      },
+      {
+        "time": 364.89765490931626,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_16",
+        "p_type": "Handshake",
+        "size": 958
+      },
+      {
+        "time": 389.89765490931626,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_17",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 438.4764280888175,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_18",
+        "p_type": "Handshake",
+        "size": 302,
+        "purpose": "original"
+      },
+      {
+        "time": 490.3786928378497,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_18",
+        "p_type": "Handshake",
+        "size": 302
+      },
+      {
+        "time": 515.3786928378497,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_19",
+        "p_type": "ACK",
+        "size": 120
+      }
+    ]
+  },
+  "p2_tf": {
+    "duration": 270.4733424373036,
+    "deadline_met": true,
+    "timeline": [
+      {
+        "time": 0.0,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_0_0",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 0.9600000000000001,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_1_1",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 1.9200000000000002,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_2_2",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 2.8800000000000003,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "initial_3_3",
+        "p_type": "Initial",
+        "size": 1200
+      },
+      {
+        "time": 50.09661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_4",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 51.05661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_5",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 52.01661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_6",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 52.97661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_7",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 53.93661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_8",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 54.89661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_9",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 55.85661646414761,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_10",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 56.816616464147614,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_11",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 57.776616464147615,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_12",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "original"
+      },
+      {
+        "time": 58.736616464147616,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_13",
+        "p_type": "Handshake",
+        "size": 100,
+        "purpose": "original"
+      },
+      {
+        "time": 100.51421975378463,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_4",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 102.30632843089975,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_5",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 102.30632843089975,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_14",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 104.14275321912592,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_11",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 104.2128844077572,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_7",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 104.2128844077572,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_15",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 104.61820773114428,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_6",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 105.51247195217562,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_8",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 105.51247195217562,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_16",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 108.14605701514978,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_10",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 108.21504228250978,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_13",
+        "p_type": "Handshake",
+        "size": 100
+      },
+      {
+        "time": 108.21504228250978,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_17",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 110.92012742759624,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_12",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 135.92012742759624,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_18",
+        "p_type": "ACK",
+        "size": 120
+      },
+      {
+        "time": 222.5610292905428,
+        "event": "tx",
+        "sender": "server",
+        "packet_id": "pkt_19",
+        "p_type": "Handshake",
+        "size": 1200,
+        "purpose": "retransmission"
+      },
+      {
+        "time": 270.4733424373036,
+        "event": "rx",
+        "sender": "client",
+        "packet_id": "pkt_19",
+        "p_type": "Handshake",
+        "size": 1200
+      },
+      {
+        "time": 295.4733424373036,
+        "event": "tx",
+        "sender": "client",
+        "packet_id": "ack_20",
+        "p_type": "ACK",
+        "size": 120
+      }
+    ]
+  }
+}

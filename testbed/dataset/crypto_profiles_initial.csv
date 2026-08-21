@@ -1,0 +1,5 @@
+profile_id,source_type,profile_name,assumed_server_crypto_bytes,use_for_final_claims,replacement_required
+P0,simulation_assumption_not_measured,Classical P-256,2100,false,measured_crypto_profiles.csv
+P1,simulation_assumption_not_measured,Hybrid P-256+ML-KEM-768,8400,false,measured_crypto_profiles.csv
+P2,simulation_assumption_not_measured,ML-KEM-768+ML-DSA-44,10300,false,measured_crypto_profiles.csv
+P3,simulation_assumption_not_measured,ML-KEM-1024+ML-DSA-65,17200,false,measured_crypto_profiles.csv

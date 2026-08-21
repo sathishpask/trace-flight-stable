@@ -1,0 +1,149 @@
+# Golden Scenarios for TRACE-FLIGHT Stable Simulation Validation
+scenarios:
+  - id: zero_loss_p0_low_rtt
+    profile_id: P0
+    loss_rate: 0.0
+    rtt_median_ms: 40.0
+    mtu: 1200
+    expected:
+      eventually_completed: true
+      deadline_met: true
+      pto_count: 0
+
+  - id: zero_loss_p2_insufficient_credit
+    profile_id: P2
+    loss_rate: 0.0
+    rtt_median_ms: 40.0
+    mtu: 1200
+    adaptive_padding: 0
+    expected:
+      eventually_completed: true
+      amplification_stall: true
+
+  - id: zero_loss_p2_sufficient_adaptive_padding
+    profile_id: P2
+    loss_rate: 0.0
+    rtt_median_ms: 40.0
+    mtu: 1200
+    adaptive_padding: adaptive
+    expected:
+      eventually_completed: true
+      deadline_met: true
+      amplification_stall: false
+
+  - id: rtt_400_deadline_300
+    profile_id: P2
+    loss_rate: 0.0
+    rtt_median_ms: 400.0
+    deadline: 300.0
+    expected:
+      eventually_completed: true
+      deadline_met: false
+
+  - id: same_seed_repeated
+    profile_id: P2
+    loss_rate: 0.05
+    seed: 42
+    expected:
+      identical_repeated_result: true
+
+  - id: different_seeds_5_percent_loss
+    profile_id: P2
+    loss_rate: 0.05
+    seeds: [42, 43]
+    expected:
+      stochastic_variation: true
+
+  - id: cfb_p0
+    profile_id: P0
+    loss_rate: 0.0
+    expected:
+      cfb_min: 150
+      cfb_max: 2100
+
+  - id: cfb_p2
+    profile_id: P2
+    loss_rate: 0.05
+    expected:
+      cfb_min: 150
+      cfb_max: 10300
+
+  - id: segmented_initial_padding
+    profile_id: P2
+    adaptive_padding: 3000
+    mtu: 1200
+    expected:
+      client_initial_datagrams_min: 2
+      mtu_compliant: true
+
+  - id: retry_flow
+    profile_id: P2
+    retry_mode: true
+    loss_rate: 0.0
+    expected:
+      retry_tx: true
+      retry_rx: true
+      token_initial_tx: true
+
+  - id: loss_serverhello_segment
+    profile_id: P2
+    active_scheduler: TRACE-FLIGHT
+    controlled_loss_segment: ServerHello
+    expected:
+      recovery_choice: ServerHello
+
+  - id: loss_certificate_prefix_segment
+    profile_id: P2
+    active_scheduler: TRACE-FLIGHT
+    controlled_loss_segment: Certificates
+    expected:
+      recovery_choice: Certificates
+
+  - id: loss_certificateverify_segment
+    profile_id: P2
+    active_scheduler: TRACE-FLIGHT
+    controlled_loss_segment: CertificateVerify
+    expected:
+      recovery_choice: CertificateVerify
+
+  - id: loss_finished_segment
+    profile_id: P2
+    active_scheduler: TRACE-FLIGHT
+    controlled_loss_segment: Finished
+    expected:
+      recovery_choice: Finished
+
+  - id: duplicate_all
+    profile_id: P2
+    loss_rate: 0.05
+    duplicate_mode: ALL
+    expected:
+      duplicate_wire_bytes_positive: true
+
+  - id: selective_redundancy_disabled
+    profile_id: P2
+    loss_rate: 0.05
+    selective_redundancy: false
+    expected:
+      duplicate_wire_bytes_zero: true
+
+  - id: queue_overflow
+    profile_id: P2
+    queue_capacity_bytes: 100
+    expected:
+      queue_drops_positive: true
+
+  - id: independent_loss
+    profile_id: P2
+    loss_model: independent
+    loss_rate: 0.05
+    expected:
+      private_rng_reproducible: true
+
+  - id: gilbert_elliott_burst_loss
+    profile_id: P2
+    loss_model: gilbert_elliott
+    loss_rate: 0.02
+    burst_loss_gb: 0.35
+    expected:
+      private_rng_reproducible: true

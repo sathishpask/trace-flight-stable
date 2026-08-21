@@ -1,0 +1,110 @@
+[
+  {
+    "profile": "P0",
+    "flight_bytes": 2100,
+    "padding_bytes": 0,
+    "loss_rate": 0.0,
+    "rtt_ms": 40.0,
+    "dcr_theory": 100.0,
+    "dcr_socket": 100.0
+  },
+  {
+    "profile": "P0",
+    "flight_bytes": 2100,
+    "padding_bytes": 0,
+    "loss_rate": 0.01,
+    "rtt_ms": 40.0,
+    "dcr_theory": 99.98,
+    "dcr_socket": 100.0
+  },
+  {
+    "profile": "P0",
+    "flight_bytes": 2100,
+    "padding_bytes": 0,
+    "loss_rate": 0.05,
+    "rtt_ms": 40.0,
+    "dcr_theory": 99.5,
+    "dcr_socket": 95.0
+  },
+  {
+    "profile": "P1",
+    "flight_bytes": 8400,
+    "padding_bytes": 1740,
+    "loss_rate": 0.0,
+    "rtt_ms": 40.0,
+    "dcr_theory": 100.0,
+    "dcr_socket": 100.0
+  },
+  {
+    "profile": "P1",
+    "flight_bytes": 8400,
+    "padding_bytes": 1740,
+    "loss_rate": 0.01,
+    "rtt_ms": 40.0,
+    "dcr_theory": 99.93,
+    "dcr_socket": 90.0
+  },
+  {
+    "profile": "P1",
+    "flight_bytes": 8400,
+    "padding_bytes": 1740,
+    "loss_rate": 0.05,
+    "rtt_ms": 40.0,
+    "dcr_theory": 98.26,
+    "dcr_socket": 80.0
+  },
+  {
+    "profile": "P2",
+    "flight_bytes": 10300,
+    "padding_bytes": 2394,
+    "loss_rate": 0.0,
+    "rtt_ms": 40.0,
+    "dcr_theory": 100.0,
+    "dcr_socket": 100.0
+  },
+  {
+    "profile": "P2",
+    "flight_bytes": 10300,
+    "padding_bytes": 2394,
+    "loss_rate": 0.01,
+    "rtt_ms": 40.0,
+    "dcr_theory": 99.92,
+    "dcr_socket": 90.0
+  },
+  {
+    "profile": "P2",
+    "flight_bytes": 10300,
+    "padding_bytes": 2394,
+    "loss_rate": 0.05,
+    "rtt_ms": 40.0,
+    "dcr_theory": 98.02,
+    "dcr_socket": 70.0
+  },
+  {
+    "profile": "P3",
+    "flight_bytes": 17200,
+    "padding_bytes": 4794,
+    "loss_rate": 0.0,
+    "rtt_ms": 40.0,
+    "dcr_theory": 100.0,
+    "dcr_socket": 100.0
+  },
+  {
+    "profile": "P3",
+    "flight_bytes": 17200,
+    "padding_bytes": 4794,
+    "loss_rate": 0.01,
+    "rtt_ms": 40.0,
+    "dcr_theory": 99.87,
+    "dcr_socket": 90.0
+  },
+  {
+    "profile": "P3",
+    "flight_bytes": 17200,
+    "padding_bytes": 4794,
+    "loss_rate": 0.05,
+    "rtt_ms": 40.0,
+    "dcr_theory": 96.8,
+    "dcr_socket": 50.0
+  }
+]

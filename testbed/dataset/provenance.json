@@ -1,0 +1,18 @@
+{
+  "dataset_version": "1.0.0",
+  "generated_utc_note": "deterministic package; execution timestamps belong in measured outputs",
+  "source_file": "experiments\\dataset\\synthetic_paths.csv",
+  "source_sha256": "27aebb0d4c3942495adc40055a5074a4b8b1cc4dc6336a1fc974428626d4fc10",
+  "source_classification": "synthetic_pseudorandom_stress_envelope",
+  "scenario_source_type": "simulation_derived",
+  "measurement_source_type_required": "testbed_measured",
+  "selection_method": "one medoid-like row per 4 RTT x 3 loss x 2 loss-model stratum",
+  "selection_seed": 20260720,
+  "run_order_seed": 20260721,
+  "scenario_count": 24,
+  "profile_count": 4,
+  "mechanism_count": 7,
+  "repetitions_per_cell": 100,
+  "planned_run_count": 67200,
+  "prohibited_claim": "selected scenarios are real Internet measurements"
+}

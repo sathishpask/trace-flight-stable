@@ -1,0 +1,21 @@
+{
+  "status": "MUST_BE_COMPLETED_BEFORE_MEASUREMENT",
+  "operating_system": "",
+  "kernel": "",
+  "cpu_model": "",
+  "virtualization": "",
+  "quic_implementation": "",
+  "quic_repository": "",
+  "quic_commit": "",
+  "tls_backend": "",
+  "tls_version": "",
+  "pqc_provider": "",
+  "pqc_provider_commit": "",
+  "liboqs_commit": "",
+  "compiler": "",
+  "build_flags": "",
+  "runner_commit_or_sha256": "",
+  "netem_version": "",
+  "wireshark_tshark_version": "",
+  "notes": ""
+}

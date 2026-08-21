@@ -1,0 +1,258 @@
+{
+  "status": "PASSED",
+  "total_pilot_rows": 12800,
+  "elapsed_seconds": 1.7642004489898682,
+  "pytest_failures": 0,
+  "mtu_violations": 0,
+  "initial_datagram_min_size_violations": 0,
+  "initial_datagram_mtu_violations": 0,
+  "amp_violations": 0,
+  "cwnd_violations": 0,
+  "duplicate_cap_violations": 0,
+  "cfb_boundary_violations": 0,
+  "cfb_reliability_violations": 0,
+  "cfb_infeasible_marking_violations": 0,
+  "baseline_hash_collisions": 0,
+  "missing_csv_fields": [],
+  "missing_required_values": 0,
+  "duplicate_primary_keys": 0,
+  "same_seed_reproducibility_failures": 0,
+  "different_seed_diversity_failures": 0,
+  "global_rng_contamination": 0,
+  "deadline_met_completion_time_violations": 0,
+  "deadline_met_eventual_completion_violations": 0,
+  "dcr": 0.892109375,
+  "eventual_completion_rate": 0.996171875,
+  "deadline_success_latency": {
+    "median": 107.65148193550154,
+    "p95": 260.0900001189363,
+    "p99": 285.9487551320768
+  },
+  "eventual_completion_latency": {
+    "median": 130.52498119417442,
+    "p95": 448.98512547503157,
+    "p99": 682.61325887832
+  },
+  "queue_drops_by_mechanism": {
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "B1": 0,
+    "B2": 0,
+    "B3": 0,
+    "B4": 0,
+    "B5": 0
+  },
+  "retry_completion_statistics": {
+    "label": "Retry",
+    "dcr": 0.85625,
+    "eventual_completion_rate": 0.9925,
+    "deadline_success_latency": {
+      "median": 144.21998750718282,
+      "p95": 267.47613914206846,
+      "p99": 287.7525856112677
+    },
+    "queue_drops": 0,
+    "padding_wire_mean": 0.0,
+    "requested_padding_wire_mean": 0.0,
+    "actual_padding_wire_mean": 0.0,
+    "duplicate_wire_mean": 0.0,
+    "pto_mean": 0.1325
+  },
+  "requested_vs_actual_padding_summary": {
+    "A1": {
+      "label": "Adaptive padding",
+      "required_client_wire_mean": 3445.0,
+      "actual_client_initial_wire_mean": 3778.675,
+      "requested_padding_wire_mean": 2245.0,
+      "actual_padding_wire_mean": 2578.675
+    },
+    "A2": {
+      "label": "Completion-aware recovery scheduler",
+      "required_client_wire_mean": 1200.0,
+      "actual_client_initial_wire_mean": 1200.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0
+    },
+    "A3": {
+      "label": "Full TRACE-FLIGHT",
+      "required_client_wire_mean": 3445.0,
+      "actual_client_initial_wire_mean": 3778.675,
+      "requested_padding_wire_mean": 2245.0,
+      "actual_padding_wire_mean": 2578.675
+    },
+    "B1": {
+      "label": "Default QUIC",
+      "required_client_wire_mean": 1200.0,
+      "actual_client_initial_wire_mean": 1200.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0
+    },
+    "B2": {
+      "label": "Fixed 2,400-byte Initial flight",
+      "required_client_wire_mean": 2400.0,
+      "actual_client_initial_wire_mean": 2400.0,
+      "requested_padding_wire_mean": 1200.0,
+      "actual_padding_wire_mean": 1200.0
+    },
+    "B3": {
+      "label": "Fixed 3,600-byte Initial flight",
+      "required_client_wire_mean": 3600.0,
+      "actual_client_initial_wire_mean": 3600.0,
+      "requested_padding_wire_mean": 2400.0,
+      "actual_padding_wire_mean": 2400.0
+    },
+    "B4": {
+      "label": "Retry",
+      "required_client_wire_mean": 1200.0,
+      "actual_client_initial_wire_mean": 1200.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0
+    },
+    "B5": {
+      "label": "Duplicate-all",
+      "required_client_wire_mean": 1200.0,
+      "actual_client_initial_wire_mean": 1200.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0
+    }
+  },
+  "by_mechanism": {
+    "A1": {
+      "label": "Adaptive padding",
+      "dcr": 0.91875,
+      "eventual_completion_rate": 0.99875,
+      "deadline_success_latency": {
+        "median": 84.90759591382992,
+        "p95": 222.72989043728336,
+        "p99": 275.9071267163394
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 2578.675,
+      "requested_padding_wire_mean": 2245.0,
+      "actual_padding_wire_mean": 2578.675,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.130625
+    },
+    "A2": {
+      "label": "Completion-aware recovery scheduler",
+      "dcr": 0.88625,
+      "eventual_completion_rate": 0.99375,
+      "deadline_success_latency": {
+        "median": 121.65604908999823,
+        "p95": 264.84756291287783,
+        "p99": 292.1716655461234
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 0.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.11125
+    },
+    "A3": {
+      "label": "Full TRACE-FLIGHT",
+      "dcr": 0.919375,
+      "eventual_completion_rate": 0.99875,
+      "deadline_success_latency": {
+        "median": 84.71375416013007,
+        "p95": 220.14134148995234,
+        "p99": 275.2978737552294
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 2578.675,
+      "requested_padding_wire_mean": 2245.0,
+      "actual_padding_wire_mean": 2578.675,
+      "duplicate_wire_mean": 35.9275,
+      "pto_mean": 0.1275
+    },
+    "B1": {
+      "label": "Default QUIC",
+      "dcr": 0.88375,
+      "eventual_completion_rate": 0.99375,
+      "deadline_success_latency": {
+        "median": 121.45899424787764,
+        "p95": 264.98853248070134,
+        "p99": 293.0049036875987
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 0.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.1125
+    },
+    "B2": {
+      "label": "Fixed 2,400-byte Initial flight",
+      "dcr": 0.921875,
+      "eventual_completion_rate": 1.0,
+      "deadline_success_latency": {
+        "median": 113.74613139532624,
+        "p95": 259.54070132469855,
+        "p99": 279.9161560521606
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 1200.0,
+      "requested_padding_wire_mean": 1200.0,
+      "actual_padding_wire_mean": 1200.0,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.0925
+    },
+    "B3": {
+      "label": "Fixed 3,600-byte Initial flight",
+      "dcr": 0.90625,
+      "eventual_completion_rate": 0.999375,
+      "deadline_success_latency": {
+        "median": 88.57112781000495,
+        "p95": 252.0441886649971,
+        "p99": 281.9092628395867
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 2400.0,
+      "requested_padding_wire_mean": 2400.0,
+      "actual_padding_wire_mean": 2400.0,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.150625
+    },
+    "B4": {
+      "label": "Retry",
+      "dcr": 0.85625,
+      "eventual_completion_rate": 0.9925,
+      "deadline_success_latency": {
+        "median": 144.21998750718282,
+        "p95": 267.47613914206846,
+        "p99": 287.7525856112677
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 0.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0,
+      "duplicate_wire_mean": 0.0,
+      "pto_mean": 0.1325
+    },
+    "B5": {
+      "label": "Duplicate-all",
+      "dcr": 0.844375,
+      "eventual_completion_rate": 0.9925,
+      "deadline_success_latency": {
+        "median": 140.6360793051811,
+        "p95": 271.29440985881615,
+        "p99": 288.81110484200013
+      },
+      "queue_drops": 0,
+      "padding_wire_mean": 0.0,
+      "requested_padding_wire_mean": 0.0,
+      "actual_padding_wire_mean": 0.0,
+      "duplicate_wire_mean": 7706.370478779023,
+      "pto_mean": 0.039375
+    }
+  },
+  "scheduler_effect_controlled": {
+    "A2_minus_B1_dcr": 0.0024999999999999467
+  },
+  "redundancy_effect_controlled": {
+    "A3_minus_A1_dcr": 0.0006250000000000977
+  },
+  "pytest_output_file": "validation\\pytest_output.txt",
+  "pytest_summary": "39 passed in 0.65s"
+}
