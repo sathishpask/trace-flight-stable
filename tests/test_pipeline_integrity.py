@@ -2,6 +2,7 @@
 """Integration and reproducibility checks for the repaired pipeline."""
 
 import inspect
+import math
 import os
 
 import pandas as pd
@@ -106,7 +107,7 @@ def test_cfb_record_uses_deadline_semantics():
         K_final=4,
     )
     assert rec["cfb_feasible"] is False
-    assert rec["cfb_bytes"] != rec["cfb_bytes"]
+    assert math.isnan(rec["cfb_bytes"]), "Infeasible CFB should return NaN for cfb_bytes"
     assert rec["wilson_lower_bound"] < 0.90
 
 
