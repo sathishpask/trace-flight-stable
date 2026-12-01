@@ -13,6 +13,9 @@ RESULTS_PATH = os.path.join(BASE_DIR, "results", "pq_flighttrace.csv")
 OUT_PATH = os.path.join(ROOT_DIR, "validation", "manuscript_consistency_report.md")
 MANUSCRIPT_DIR = os.path.join(ROOT_DIR, "manuscript")
 PARENT_MANUSCRIPT = os.path.join(os.path.dirname(ROOT_DIR), "trace_flight_main.tex")
+# The LaTeX source normally lives in a sibling directory: <parent>/manuscript/.
+SIBLING_MANUSCRIPT = os.path.join(os.path.dirname(ROOT_DIR), "manuscript", "trace_flight_main.tex")
+RESULTS_DIR = os.path.join(BASE_DIR, "results")
 
 
 def _read_manuscript_text():
@@ -23,14 +26,39 @@ def _read_manuscript_text():
             for name in names:
                 if name.lower().endswith((".md", ".tex", ".txt")):
                     files.append(os.path.join(root, name))
-    if os.path.isfile(PARENT_MANUSCRIPT):
-        files.append(PARENT_MANUSCRIPT)
+    for candidate in (PARENT_MANUSCRIPT, SIBLING_MANUSCRIPT):
+        if os.path.isfile(candidate):
+            files.append(candidate)
     for path in files:
         with open(path, "r", encoding="utf-8", errors="replace") as f:
             parts.append(f.read())
     if not files:
         return None, []
     return "\n".join(parts), files
+
+
+def _numbers_from_results():
+    """Headline numbers the manuscript must quote, read from saved results."""
+    out = []
+    stats = os.path.join(RESULTS_DIR, "statistical_comparisons.csv")
+    if os.path.exists(stats):
+        st = pd.read_csv(stats).set_index("comparison")
+        for c in ("A1_vs_B1", "A1_vs_B3"):
+            r = st.loc[c]
+            out.append(f"{100 * r.dcr_difference:.3f}")
+            out.append(f"[{100 * r.dcr_cluster_ci_low:.3f}, {100 * r.dcr_cluster_ci_high:.3f}]")
+        out.append(f"{100 * st.loc['A1_vs_B1'].dcr_baseline:.2f}")
+        out.append(f"{100 * st.loc['A1_vs_B1'].dcr_mechanism:.3f}")
+    ch = os.path.join(RESULTS_DIR, "revision_realistic_clienthello_paired.csv")
+    if os.path.exists(ch):
+        c = pd.read_csv(ch).set_index("comparison")
+        out.append(f"{c.loc['A1_vs_B1'].diff_pp:.3f}")
+        out.append(f"[{c.loc['A2_vs_B1'].ci_low:.3f}, {c.loc['A2_vs_B1'].ci_high:.3f}]")
+    no = os.path.join(RESULTS_DIR, "nonoracle_summary_realistic_ch.csv")
+    if os.path.exists(no):
+        n = pd.read_csv(no).set_index("variant")
+        out.append(f"{n.loc['N-worst'].diff_vs_B1_pp:.3f}")
+    return out
 
 
 def main():
@@ -73,16 +101,14 @@ def main():
             issues.append("The regenerated full sweep row count of 160,000 is not stated exactly.")
         if "deadline" not in text.lower() or "DCR" not in text:
             issues.append("DCR/deadline semantics are not clearly visible in manuscript text.")
-        required_claims = [
-            "oracle-assisted", "77.21", "86.545", "0.105 percentage points",
-            "does not statistically outperform adaptive padding alone",
-            "synthetic stress-test paths", "not a directly deployable QUIC extension",
-        ]
+        required_claims = ["oracle-assisted", "synthetic stress-test paths",
+                           "not deployment claims"] + _numbers_from_results()
         forbidden_claims = [
             "Markov-binomial", "real-world socket", "confirms mathematical accuracy",
             "high model fidelity", "Journal of Network and Computer Applications",
         ]
-        lower_text = re.sub(r"\s+", " ", text.lower())
+        # Drop inline-math delimiters so "[$-0.26$, ...]" matches "[-0.26, ...]".
+        lower_text = re.sub(r"\s+", " ", text.lower()).replace("$", "")
         for claim in required_claims:
             if claim.lower() not in lower_text:
                 issues.append(f"Required corrected claim missing: {claim}")

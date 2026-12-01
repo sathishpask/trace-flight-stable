@@ -2,8 +2,8 @@
 
 Status: **PASSED**
 Total pilot rows: 12800
-DCR: 0.8921
-Eventual completion rate: 0.9962
+DCR: 0.8934
+Eventual completion rate: 0.9951
 
 ## Gate Checks
 
@@ -31,12 +31,12 @@ Eventual completion rate: 0.9962
 ## Mechanism Summary
 
 ### A1: Adaptive padding
-- DCR: 0.9187
-- Eventual completion: 0.9988
-- Deadline-success median/p95/p99 latency: 84.90759591382992/222.72989043728336/275.9071267163394
+- DCR: 0.9213
+- Eventual completion: 0.9969
+- Deadline-success median/p95/p99 latency: 82.4188882772712/223.8722584038195/281.1146634153802
 - Mean requested/actual padding wire bytes: 2245.00/2578.68
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1306
+- Mean PTO count: 0.1269
 
 ### A2: Completion-aware recovery scheduler
 - DCR: 0.8862
@@ -47,12 +47,12 @@ Eventual completion rate: 0.9962
 - Mean PTO count: 0.1113
 
 ### A3: Full TRACE-FLIGHT
-- DCR: 0.9194
-- Eventual completion: 0.9988
-- Deadline-success median/p95/p99 latency: 84.71375416013007/220.14134148995234/275.2978737552294
+- DCR: 0.9237
+- Eventual completion: 0.9969
+- Deadline-success median/p95/p99 latency: 82.45280956796134/220.75610874545828/279.13327297742904
 - Mean requested/actual padding wire bytes: 2245.00/2578.68
-- Mean duplicate wire bytes: 35.93
-- Mean PTO count: 0.1275
+- Mean duplicate wire bytes: 33.47
+- Mean PTO count: 0.1225
 
 ### B1: Default QUIC
 - DCR: 0.8838
@@ -63,20 +63,20 @@ Eventual completion rate: 0.9962
 - Mean PTO count: 0.1125
 
 ### B2: Fixed 2,400-byte Initial flight
-- DCR: 0.9219
-- Eventual completion: 1.0000
-- Deadline-success median/p95/p99 latency: 113.74613139532624/259.54070132469855/279.9161560521606
+- DCR: 0.9206
+- Eventual completion: 0.9975
+- Deadline-success median/p95/p99 latency: 115.56542587844558/262.2572971582469/283.7239759416533
 - Mean requested/actual padding wire bytes: 1200.00/1200.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.0925
+- Mean PTO count: 0.0912
 
 ### B3: Fixed 3,600-byte Initial flight
-- DCR: 0.9062
-- Eventual completion: 0.9994
-- Deadline-success median/p95/p99 latency: 88.57112781000495/252.0441886649971/281.9092628395867
+- DCR: 0.9106
+- Eventual completion: 0.9969
+- Deadline-success median/p95/p99 latency: 87.69412177671961/254.05108097781894/283.0983316002698
 - Mean requested/actual padding wire bytes: 2400.00/2400.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1506
+- Mean PTO count: 0.1419
 
 ### B4: Retry
 - DCR: 0.8562

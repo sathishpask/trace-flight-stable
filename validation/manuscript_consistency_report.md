@@ -9,7 +9,7 @@ Seeds per path/profile/mechanism: 10
 Status: **PASSED**
 
 Files inspected:
-- `..\trace_flight_main.tex`
+- `..\manuscript\trace_flight_main.tex`
 
 Issues:
 - None found by automated text checks.

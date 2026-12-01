@@ -138,6 +138,20 @@ class Simulator:
         self.redundancy_cap        = 0.25
         self.recovery_choices      = []
 
+        # The server acts on a client Initial flight only after the datagram
+        # carrying the ClientHello arrives.  Padding-only datagrams still
+        # count toward anti-amplification credit (RFC 9000, 8.1) but cannot
+        # substitute for a lost ClientHello.  Set False to reproduce the
+        # submitted (v1) semantics, in which any client datagram triggered
+        # the server flight.
+        self.require_client_hello  = True
+        self._client_hello_seen    = {}
+        # Optional ClientHello CRYPTO size in bytes.  None keeps the submitted
+        # model (ClientHello fits one 1,200-byte Initial).  When set, the
+        # native client flight spans ceil(CH / (MTU - header)) datagrams, each
+        # padded to the 1,200-byte minimum, and the server needs all of them.
+        self.client_hello_crypto_bytes = None
+
         # Gilbert-Elliott state
         self.ge_state        = 0
         self.p_good_to_bad   = 0.02
@@ -447,6 +461,13 @@ class Simulator:
         if packet.sender == "client":
             self.client_bytes_received_by_server += packet.wire_size
 
+            if self.require_client_hello and packet.p_type in ("Initial", "Initial_Token"):
+                seen = self._client_hello_seen.setdefault(packet.p_type, set())
+                if getattr(packet, "carries_client_hello", False):
+                    seen.add(packet.client_hello_index)
+                if len(seen) < self._client_hello_datagrams():
+                    return
+
             if packet.p_type == "Initial_Token":
                 self.address_validated = True
                 self.retry_done = True
@@ -559,13 +580,9 @@ class Simulator:
                 satisfied_set=acked_set
             )
         elif self.active_scheduler == "DEADLINE-ONLY" and len(sendable) > 1:
-            scored = []
-            for r in sendable:
-                rem = self.deadline - self.current_time
-                urg = math.exp(-0.5 * rem / self.rtt) if rem > 0 else 10.0
-                scored.append((urg / (r.size + 1e-6), r))
-            scored.sort(reverse=True, key=lambda x: x[0])
-            sendable = [x[1] for x in scored]
+            # A shared-deadline urgency factor is common to all ranges and
+            # cannot change the order; this ablation is smallest-range-first.
+            sendable = sorted(sendable, key=lambda r: r.size)
 
         coalesce_buf  = []
         coalesce_size = 0
@@ -679,24 +696,42 @@ class Simulator:
     def _handle_token_received(self):
         self._send_client_initial_flight(self._required_initial_flight_wire(), p_type="Initial_Token")
 
+    def _client_hello_datagrams(self):
+        if self.client_hello_crypto_bytes is None:
+            return 1
+        return max(1, math.ceil(self.client_hello_crypto_bytes / (self.mtu - HEADER_BYTES)))
+
+    def _native_client_wire(self):
+        """Smallest valid client Initial flight that carries the ClientHello."""
+        if self.client_hello_crypto_bytes is None:
+            return NATIVE_CLIENT_INITIAL_WIRE_BYTES
+        n = self._client_hello_datagrams()
+        return max(n * NATIVE_CLIENT_INITIAL_WIRE_BYTES,
+                   int(self.client_hello_crypto_bytes) + n * HEADER_BYTES)
+
     def _required_initial_flight_wire(self):
+        native = self._native_client_wire()
         if self.initial_flight_target_wire_bytes is not None:
-            return max(NATIVE_CLIENT_INITIAL_WIRE_BYTES, int(math.ceil(self.initial_flight_target_wire_bytes)))
+            return max(native, int(math.ceil(self.initial_flight_target_wire_bytes)))
         requested_padding = max(0, int(math.ceil(self.adaptive_padding_bytes)))
-        return NATIVE_CLIENT_INITIAL_WIRE_BYTES + requested_padding
+        return native + requested_padding
 
     def _send_client_initial_flight(self, required_total_wire, p_type="Initial"):
-        required_total_wire = max(NATIVE_CLIENT_INITIAL_WIRE_BYTES, int(math.ceil(required_total_wire)))
+        native = self._native_client_wire()
+        required_total_wire = max(native, int(math.ceil(required_total_wire)))
         sizes = packetize_initial_flight(required_total_wire, self.mtu)
+        n_ch = self._client_hello_datagrams()
         wire_before = self.client_initial_wire_bytes
         for idx, wire_size in enumerate(sizes):
             pid = f"{p_type.lower()}_{idx}_{self.packet_counter}"; self.packet_counter += 1
             p = Packet(pid, "client", wire_size - HEADER_BYTES, [], p_type=p_type)
+            p.carries_client_hello = (idx < n_ch)
+            p.client_hello_index = idx
             self._transmit_client_packet(p)
         sent_wire = self.client_initial_wire_bytes - wire_before
         if p_type == "Initial" and not self._primary_initial_flight_recorded:
             self.actual_client_initial_wire_bytes = sent_wire
-            self.actual_padding_wire_bytes = max(0.0, sent_wire - NATIVE_CLIENT_INITIAL_WIRE_BYTES)
+            self.actual_padding_wire_bytes = max(0.0, sent_wire - native)
             self.padding_wire_bytes = self.actual_padding_wire_bytes
             self._primary_initial_flight_recorded = True
 
@@ -704,7 +739,7 @@ class Simulator:
         self.required_client_wire_bytes = self._required_initial_flight_wire()
         self.requested_padding_wire_bytes = max(
             0.0,
-            float(self.required_client_wire_bytes - NATIVE_CLIENT_INITIAL_WIRE_BYTES),
+            float(self.required_client_wire_bytes - self._native_client_wire()),
         )
         self.padding_payload_bytes = self.requested_padding_wire_bytes
         self._send_client_initial_flight(self.required_client_wire_bytes, p_type="Initial")

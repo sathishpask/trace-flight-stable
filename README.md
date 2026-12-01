@@ -30,6 +30,18 @@ The pipeline performs:
 10. Figure generation from saved files
 11. Manuscript consistency validation
 
+## Revision analyses
+
+```bash
+python -m experiments.run_nonoracle          # non-oracle Initial-budget variants
+python -m experiments.analyze_nonoracle      # paired, path-cluster bootstrap
+python -m experiments.make_manuscript_tables # LaTeX rows for every results table
+```
+
+The server acts on a client Initial flight only after the datagram carrying
+the ClientHello arrives (`Simulator.require_client_hello`, default `True`).
+Set it to `False` to reproduce the submitted-version semantics.
+
 ## Key Outputs
 
 - `validation/frozen_specification.md`

@@ -101,21 +101,28 @@ def deps_satisfied(range_obj, satisfied_set):
 
 def score_crypto_ranges(sendable_ranges, profile, current_time, deadline, rtt, satisfied_set=None):
     """
-    Reorder sendable ranges by a sender-visible TRACE-FLIGHT score.
+    Reorder sendable ranges by a sender-visible dependency-aware score.
+
+        pi(r) = G_r * Psi_r / (size_r + 1)
+
+    All candidate ranges share one deadline, so a deadline-slack factor such
+    as exp(-0.5 (D - t) / RTT) is identical for every candidate at a given
+    scheduling instant and cannot change the ordering.  Earlier versions
+    multiplied the score by that factor; it has been removed because it was
+    order-irrelevant.  ``current_time``, ``deadline`` and ``rtt`` are kept in
+    the signature for API compatibility and are intentionally unused.
 
     The satisfied set is supplied by the sender and must not include
     receiver-ground-truth intervals.
     """
+    del current_time, deadline, rtt  # order-irrelevant; see docstring
     if satisfied_set is None:
         satisfied_set = set()
     dep_gain = build_dep_gain_map(profile)
     scored = []
     for r in sendable_ranges:
-        rem = max(deadline - current_time, 1e-6)
-        urgency = math.exp(-0.5 * rem / max(rtt, 1.0))
-        if not deps_satisfied(r, satisfied_set):
-            urgency *= 0.3
-        score = dep_gain.get(r.range_id, 1) * urgency / (r.size + 1)
+        readiness = 1.0 if deps_satisfied(r, satisfied_set) else 0.3
+        score = dep_gain.get(r.range_id, 1) * readiness / (r.size + 1)
         scored.append((score, r))
     scored.sort(reverse=True, key=lambda x: x[0])
     return [r for _, r in scored]
@@ -124,17 +131,24 @@ def score_crypto_ranges(sendable_ranges, profile, current_time, deadline, rtt, s
 def recovery_score_segment(range_id, profile, current_time, deadline, rtt,
                            segment_start=0, segment_end=None, pto_count=0,
                            loss_rate=0.0):
-    """Score a missing segment for PTO recovery using sender-visible state."""
+    """Score a missing segment for PTO recovery using sender-visible state.
+
+        rho(s) = (G_r + 1 / (1 + offset_s)) / (len_s + H)
+
+    Deadline slack, PTO count and path loss rate are connection-level
+    quantities shared by every candidate segment in one selection, so a
+    multiplicative factor built from them cannot change which segment is
+    chosen.  That factor has been removed; the corresponding arguments are
+    kept for API compatibility and are intentionally unused.
+    """
+    del current_time, deadline, rtt, pto_count, loss_rate  # order-irrelevant
     dep_gain = build_dep_gain_map(profile).get(range_id, 1)
     range_obj = next((r for r in profile.ranges if r.range_id == range_id), None)
     range_size = range_obj.size if range_obj else 1
     segment_end = range_size if segment_end is None else segment_end
     wire_cost = max(segment_end - segment_start, 1) + 60
-    rem = max(deadline - current_time, 1e-6)
-    urgency = math.exp(-0.5 * rem / max(rtt, 1.0))
     prefix_bonus = 1.0 / (1.0 + max(segment_start, 0))
-    loss_risk = max(0.0, min(1.0, loss_rate)) * (1.0 + pto_count)
-    return (dep_gain + prefix_bonus) * (1.0 + urgency + loss_risk) / wire_cost
+    return (dep_gain + prefix_bonus) / wire_cost
 
 
 def should_duplicate_packet(packet_wire_size, packet_segments, duplicate_wire_bytes,

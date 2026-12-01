@@ -29,6 +29,25 @@ def _bootstrap_ci(values, reps=1000, seed=12345):
     return (float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5)))
 
 
+def _cluster_bootstrap(values, clusters, reps=2000, seed=12345):
+    """Path-cluster bootstrap for a mean paired difference.
+
+    All rows generated from one synthetic path (profiles x seeds) are
+    resampled together, so the interval accounts for within-path correlation.
+    Returns (ci_low, ci_high, two_sided_p) where p is the bootstrap
+    probability mass on the far side of zero, doubled.
+    """
+    g = pd.DataFrame({"c": np.asarray(clusters), "v": np.asarray(values, dtype=float)})
+    agg = g.groupby("c")["v"].agg(["sum", "count"])
+    sums, counts = agg["sum"].to_numpy(), agg["count"].to_numpy()
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(agg), size=(reps, len(agg)))
+    boot = sums[idx].sum(axis=1) / counts[idx].sum(axis=1)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    p = 2.0 * min((boot <= 0).mean(), (boot >= 0).mean())
+    return float(lo), float(hi), float(min(1.0, p))
+
+
 def _mcnemar(success_a, success_b):
     a = np.asarray(success_a, dtype=bool)
     b = np.asarray(success_b, dtype=bool)
@@ -75,6 +94,8 @@ def _paired_comparison(df, baseline, mechanism, label):
     mech_success = joined["mech_deadline_met"].astype(bool)
     diff = mech_success.astype(int) - base_success.astype(int)
     ci_low, ci_high = _bootstrap_ci(diff.values)
+    path_ids = joined.index.get_level_values("path_id")
+    cl_low, cl_high, cl_p = _cluster_bootstrap(diff.values, path_ids)
     b01, b10, mcnemar_p = _mcnemar(base_success.values, mech_success.values)
 
     paired_success = joined[base_success & mech_success]
@@ -93,6 +114,10 @@ def _paired_comparison(df, baseline, mechanism, label):
         "dcr_difference": float(diff.mean()),
         "dcr_bootstrap_ci_low": ci_low,
         "dcr_bootstrap_ci_high": ci_high,
+        "dcr_cluster_ci_low": cl_low,
+        "dcr_cluster_ci_high": cl_high,
+        "dcr_cluster_bootstrap_p": cl_p,
+        "n_path_clusters": int(len(set(path_ids))),
         "mcnemar_b01_baseline_fail_mechanism_success": b01,
         "mcnemar_b10_baseline_success_mechanism_fail": b10,
         "mcnemar_p_value": mcnemar_p,

@@ -9,6 +9,9 @@ import sys
 import numpy as np
 import pandas as pd
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from experiments.analyze_results import _cluster_bootstrap  # path-cluster CI (R1.7)
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RESULTS_PATH = os.path.join(BASE_DIR, "results", "pq_flighttrace.csv")
 OUT_PATH = os.path.join(BASE_DIR, "results", "deadline_sensitivity.csv")
@@ -71,7 +74,8 @@ def main():
         ]:
             joined = pd.concat([by_mech[baseline], by_mech[mechanism]], axis=1, join="inner")
             diff = joined[mechanism].astype(int) - joined[baseline].astype(int)
-            ci_low, ci_high = _bootstrap_ci(diff.to_numpy(dtype=float))
+            ci_low, ci_high, _ = _cluster_bootstrap(
+                diff.to_numpy(dtype=float), joined.index.get_level_values("path_id"))
             rows.append({
                 "deadline_ms": deadline,
                 "metric": "paired_dcr_difference",

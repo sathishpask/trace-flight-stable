@@ -260,11 +260,19 @@ def precompute_cfb(df, output_path, deadline_ms=DEADLINE_MS, reliability=RELIABI
 
 
 def run_one_simulation(path_row, profile_id, mechanism, seed_index, cfb_record,
-                       seed_base, deadline_ms=DEADLINE_MS):
+                       seed_base, deadline_ms=DEADLINE_MS, config=None,
+                       sim_options=None):
+    """Run one row.  ``config`` overrides ``get_config`` (used by the
+    non-oracle padding study); ``mechanism`` is then only a label.
+    ``sim_options`` sets Simulator attributes such as ``require_client_hello``."""
     profile = PROFILES[profile_id]
     actual_seed = seed_base + seed_index
     sim = Simulator(path_row, profile_id=profile_id, deadline=deadline_ms, seed=actual_seed)
-    cfg = get_config(mechanism, profile.total_bytes, sim.mtu)
+    for key, value in (sim_options or {}).items():
+        if not hasattr(sim, key):
+            raise AttributeError(f"Unknown simulator option: {key}")
+        setattr(sim, key, value)
+    cfg = config if config is not None else get_config(mechanism, profile.total_bytes, sim.mtu)
     sim.active_scheduler = cfg["scheduler"]
     sim.adaptive_padding_bytes = cfg["padding_payload_bytes"]
     sim.initial_flight_target_wire_bytes = cfg.get(
