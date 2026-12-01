@@ -2,8 +2,8 @@
 
 Status: **PASSED**
 Total pilot rows: 12800
-DCR: 0.8934
-Eventual completion rate: 0.9951
+DCR: 0.8938
+Eventual completion rate: 0.9924
 
 ## Gate Checks
 
@@ -31,65 +31,65 @@ Eventual completion rate: 0.9951
 ## Mechanism Summary
 
 ### A1: Adaptive padding
-- DCR: 0.9213
-- Eventual completion: 0.9969
-- Deadline-success median/p95/p99 latency: 82.4188882772712/223.8722584038195/281.1146634153802
-- Mean requested/actual padding wire bytes: 2245.00/2578.68
+- DCR: 0.9356
+- Eventual completion: 0.9950
+- Deadline-success median/p95/p99 latency: 83.56084603053026/226.81941147164443/278.0857337448989
+- Mean requested/actual padding wire bytes: 2262.00/3000.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1269
+- Mean PTO count: 0.1056
 
 ### A2: Completion-aware recovery scheduler
-- DCR: 0.8862
-- Eventual completion: 0.9938
-- Deadline-success median/p95/p99 latency: 121.65604908999823/264.84756291287783/292.1716655461234
+- DCR: 0.8831
+- Eventual completion: 0.9931
+- Deadline-success median/p95/p99 latency: 133.16733187192546/262.6442999984228/288.67464566932256
 - Mean requested/actual padding wire bytes: 0.00/0.00
 - Mean duplicate wire bytes: 0.00
 - Mean PTO count: 0.1113
 
 ### A3: Full TRACE-FLIGHT
-- DCR: 0.9237
-- Eventual completion: 0.9969
-- Deadline-success median/p95/p99 latency: 82.45280956796134/220.75610874545828/279.13327297742904
-- Mean requested/actual padding wire bytes: 2245.00/2578.68
-- Mean duplicate wire bytes: 33.47
-- Mean PTO count: 0.1225
+- DCR: 0.9381
+- Eventual completion: 0.9950
+- Deadline-success median/p95/p99 latency: 83.64143449974793/227.09010871166953/276.5813331365325
+- Mean requested/actual padding wire bytes: 2262.00/3000.00
+- Mean duplicate wire bytes: 47.37
+- Mean PTO count: 0.1031
 
 ### B1: Default QUIC
-- DCR: 0.8838
-- Eventual completion: 0.9938
-- Deadline-success median/p95/p99 latency: 121.45899424787764/264.98853248070134/293.0049036875987
+- DCR: 0.8844
+- Eventual completion: 0.9931
+- Deadline-success median/p95/p99 latency: 133.27642577195417/264.3321360019453/288.68387021162766
 - Mean requested/actual padding wire bytes: 0.00/0.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1125
+- Mean PTO count: 0.1119
 
 ### B2: Fixed 2,400-byte Initial flight
-- DCR: 0.9206
-- Eventual completion: 0.9975
-- Deadline-success median/p95/p99 latency: 115.56542587844558/262.2572971582469/283.7239759416533
+- DCR: 0.9256
+- Eventual completion: 0.9950
+- Deadline-success median/p95/p99 latency: 130.88648008491901/265.6720761715525/283.8899507636933
 - Mean requested/actual padding wire bytes: 1200.00/1200.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.0912
+- Mean PTO count: 0.1056
 
 ### B3: Fixed 3,600-byte Initial flight
-- DCR: 0.9106
-- Eventual completion: 0.9969
-- Deadline-success median/p95/p99 latency: 87.69412177671961/254.05108097781894/283.0983316002698
+- DCR: 0.9325
+- Eventual completion: 0.9950
+- Deadline-success median/p95/p99 latency: 93.39590177764146/255.94445214062299/276.9568676535131
 - Mean requested/actual padding wire bytes: 2400.00/2400.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1419
+- Mean PTO count: 0.1056
 
 ### B4: Retry
-- DCR: 0.8562
-- Eventual completion: 0.9925
-- Deadline-success median/p95/p99 latency: 144.21998750718282/267.47613914206846/287.7525856112677
+- DCR: 0.8612
+- Eventual completion: 0.9800
+- Deadline-success median/p95/p99 latency: 146.39854483408192/270.50529028589375/287.38267551971575
 - Mean requested/actual padding wire bytes: 0.00/0.00
 - Mean duplicate wire bytes: 0.00
-- Mean PTO count: 0.1325
+- Mean PTO count: 0.1113
 
 ### B5: Duplicate-all
-- DCR: 0.8444
-- Eventual completion: 0.9925
-- Deadline-success median/p95/p99 latency: 140.6360793051811/271.29440985881615/288.81110484200013
+- DCR: 0.7900
+- Eventual completion: 0.9931
+- Deadline-success median/p95/p99 latency: 129.58573536237765/280.39402486194325/297.1491398604726
 - Mean requested/actual padding wire bytes: 0.00/0.00
-- Mean duplicate wire bytes: 7706.37
-- Mean PTO count: 0.0394
+- Mean duplicate wire bytes: 7402.46
+- Mean PTO count: 0.0650

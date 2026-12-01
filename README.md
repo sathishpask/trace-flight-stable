@@ -33,14 +33,42 @@ The pipeline performs:
 ## Revision analyses
 
 ```bash
-python -m experiments.run_nonoracle          # non-oracle Initial-budget variants
-python -m experiments.analyze_nonoracle      # paired, path-cluster bootstrap
-python -m experiments.make_manuscript_tables # LaTeX rows for every results table
+python -m experiments.run_nonoracle                 # non-oracle Initial-budget variants
+python -m experiments.run_nonoracle --realistic-ch  # same, realistic PQ ClientHello
+python -m experiments.analyze_nonoracle             # paired, path-cluster bootstrap
+python -m experiments.analyze_nonoracle --ch
+python -m experiments.run_revision_sensitivity all  # realistic CH, compression, measured sizes
+python -m experiments.run_revision_sensitivity measured-pathmtu  # submitted window model
+python -m experiments.measure_handshake_sizes       # TLS 1.3 sizes with OpenSSL 3.5
+python -m experiments.analyze_testbed               # EC2 real-stack results
+python experiments/replay_testbed_in_simulator.py   # same grid in the simulator
+python -m experiments.make_manuscript_tables        # LaTeX rows for every results table
+python -m experiments.update_manuscript_tables      # write them into the manuscript
 ```
 
-The server acts on a client Initial flight only after the datagram carrying
-the ClientHello arrives (`Simulator.require_client_hello`, default `True`).
-Set it to `False` to reproduce the submitted-version semantics.
+Simulator model (all defaults are the revised model; each has an option
+that reproduces the submitted version):
+
+- The server acts on a client Initial flight only after the datagram(s)
+  carrying the ClientHello arrive (`Simulator.require_client_hello`,
+  default `True`).
+- Handshake datagrams are `min(path MTU, 1200)` bytes, so the initial
+  congestion window is 12,000 bytes (RFC 9000 Section 14, RFC 9002 Section
+  7.2).  A path row with `handshake_datagram_bytes = 0` uses the path MTU
+  instead (window up to 14,720 bytes).
+- Each direction has its own Gilbert-Elliott loss chain and random stream,
+  started from the stationary distribution, and all random streams are keyed
+  by path and seed (`Simulator.shared_loss_chain`, default `False`).
+
+## Real-stack testbed (`testbed/aws`)
+
+Scripts that build ngtcp2 with OpenSSL 3.5.9 (native ML-KEM/ML-DSA) on
+Ubuntu 24.04 EC2 instances, patch the example client (ClientHello padding
+extension and handshake timing), start one server per measured
+configuration, emulate paths with netem, and run the randomized handshake
+grid.  `testbed/aws/results/` holds the raw per-handshake CSVs, run logs and
+the exact software commits.  Test PKI private keys are not committed;
+regenerate them with `experiments.measure_handshake_sizes`.
 
 ## Key Outputs
 
@@ -58,12 +86,13 @@ Set it to `False` to reproduce the submitted-version semantics.
 - `experiments/results/statistical_comparisons.csv`
 - `experiments/results/deadline_sensitivity.csv`
 - `validation/effective_behavior_report.json`
-- `manuscript/claims_summary.md`
-- `testbed/dataset/testbed_scenarios.csv`
-- `testbed/dataset/run_manifest.csv`
-- `testbed/dataset/measured_connections.csv` (header-only until Linux runs)
-- `testbed/dataset/measured_crypto_profiles.csv` (header-only until capture parsing)
-- `testbed/dataset_validation_report.md`
+- `experiments/results/testbed_summary.csv`, `testbed_paired.csv`, `testbed_by_rtt.csv`
+- `experiments/results/testbed_vs_simulator.csv`
+- `testbed/aws/results/` (raw real-stack handshake records)
+- `testbed/dataset/` and `testbed/dataset_validation_report.md`: scenario
+  manifest for an earlier single-host netem harness that was never run;
+  its measurement files are header-only.  The real-stack results used in
+  the paper are in `testbed/aws/results/`.
 
 ## Metric Rules
 

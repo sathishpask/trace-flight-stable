@@ -1,0 +1,8 @@
+basicConstraints=critical,CA:TRUE,pathlen:0
+keyUsage=critical,digitalSignature,keyCertSign,cRLSign
+extendedKeyUsage=serverAuth,clientAuth
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid:always
+certificatePolicies=2.23.140.1.2.1
+authorityInfoAccess=caIssuers;URI:http://pki.trace-flight.test/root.crt
+crlDistributionPoints=URI:http://pki.trace-flight.test/root.crl

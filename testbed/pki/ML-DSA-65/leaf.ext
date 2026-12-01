@@ -1,0 +1,8 @@
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=serverAuth
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid:always
+subjectAltName=DNS:server.trace-flight.test,DNS:www.trace-flight.test
+certificatePolicies=2.23.140.1.2.1
+authorityInfoAccess=OCSP;URI:http://ocsp.trace-flight.test,caIssuers;URI:http://pki.trace-flight.test/int.crt

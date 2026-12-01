@@ -1,0 +1,4 @@
+openssl 45e844fa2a14ec92d146bd8f5778ac130b6625fb OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+nghttp3 27268d13047ce22e9849c74427bafd19688c3785
+ngtcp2 4f7affe5723648a7ab75dff0e4683e06a83f8460
+ngtcp2-patched 4f7affe5723648a7ab75dff0e4683e06a83f8460 +patch_ngtcp2.py

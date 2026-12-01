@@ -106,7 +106,7 @@ def validate_pilot(res_df, hash_rows, elapsed):
     duplicate_cap_violations = 0
     for _, row in res_df.iterrows():
         profile = PROFILES[row["profile_id"]]
-        mtu = int(row["mtu_est_bytes"])
+        mtu = int(row["handshake_datagram_bytes"])
         cfg = get_config(row["mechanism"], profile.total_bytes, mtu)
         flight_packets = -(-profile.total_bytes // max(1, mtu - 60))
         flight_wire = profile.total_bytes + 60 * flight_packets

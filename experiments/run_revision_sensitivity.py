@@ -83,22 +83,101 @@ def _register_compressed_profiles():
 
 _register_compressed_profiles()  # module level: runs in every worker process
 
+# ------------------------------------------------- measured-size validation
+# Profiles built from real OpenSSL 3.5 TLS 1.3 handshakes
+# (experiments/measure_handshake_sizes.py).  The handshake ran over TCP, so a
+# stated allowance for the QUIC transport-parameters extension is added to the
+# ClientHello and to EncryptedExtensions.
+MEASURED_CSV = os.path.join(RESULTS_DIR, "measured_tls13_handshake_sizes.csv")
+MEASURED_OUT = os.path.join(RESULTS_DIR, "revision_measured_profiles.csv")
+QUIC_TP_ALLOWANCE = 80
+# Role in the paper's profile set -> measured configuration.
+MEASURED_ROLES = {"P0": "M0", "P1": "M1", "P2": "M3", "P3": "M4"}
+MEASURED_MECHANISMS = ["B1", "B2", "B3", "A1", "A2", "A3", "N-worst"]
+MEASURED_CLIENT_HELLO = {}
+
+
+def measured_profile_id(config_id):
+    return f"meas-{config_id}"
+
+
+def _register_measured_profiles():
+    if not os.path.exists(MEASURED_CSV):
+        return
+    m = pd.read_csv(MEASURED_CSV).set_index("config_id")
+    for role, cid in MEASURED_ROLES.items():
+        r = m.loc[cid]
+        pid = measured_profile_id(cid)
+        sizes = [("ServerHello", int(r.server_hello_bytes), []),
+                 ("EncryptedExtensions", int(r.encrypted_extensions_bytes) + QUIC_TP_ALLOWANCE, ["ServerHello"]),
+                 ("Certificates", int(r.certificate_bytes), ["ServerHello"]),
+                 ("CertificateVerify", int(r.certificate_verify_bytes), ["Certificates"]),
+                 ("Finished", int(r.finished_bytes), ["CertificateVerify"])]
+        p = HandshakeProfile(pid, f"{r.description} (measured)", sum(s for _, s, _ in sizes))
+        for rid, size, deps in sizes:
+            p.add_range(rid, size, deps)
+        PROFILES[pid] = p
+        MEASURED_CLIENT_HELLO[pid] = int(r.client_hello_bytes) + QUIC_TP_ALLOWANCE
+
+
+_register_measured_profiles()
+
+
+def _measured_cold_start_bytes():
+    """Cold start budgets for the largest measured flight in the set."""
+    return max(PROFILES[measured_profile_id(c)].total_bytes for c in MEASURED_ROLES.values())
+
 
 def _run(task):
     study, path_row, profile_id, mech, seed, extra = task
-    base_id = profile_id.split("-")[0]
-    opts = ({"client_hello_crypto_bytes": CLIENT_HELLO_BYTES[base_id]}
-            if study in ("ch", "certch") else None)
+    config = None
+    if study == "measured":
+        opts = {"client_hello_crypto_bytes": MEASURED_CLIENT_HELLO[profile_id]}
+        if mech == "N-worst":
+            from experiments.run_nonoracle import nonoracle_config
+            config = nonoracle_config(_measured_cold_start_bytes())
+    else:
+        base_id = profile_id.split("-")[0]
+        opts = ({"client_hello_crypto_bytes": CLIENT_HELLO_BYTES[base_id]}
+                if study in ("ch", "certch") else None)
     row = run_one_simulation(path_row, profile_id, mech, seed, None, SEED_BASE, DEADLINE_MS,
-                             sim_options=opts)
+                             config=config, sim_options=opts)
     row.update(extra)
     return row
 
 
+MTU_SUFFIX = "-pathmtu"
+
+
+def _out_path(path, capped):
+    return path.replace(".csv", "_pathmtu.csv") if capped else path
+
+
 def _sweep(study):
+    """``<study>-pathmtu`` sizes handshake datagrams from the path MTU.
+
+    The simulator's default is 1,200-byte handshake datagrams, as real QUIC
+    endpoints send before path-MTU discovery (initial window 12,000 bytes);
+    the EC2 testbed confirmed this.  The path-MTU mode reproduces the
+    submitted version's model (window up to 14,720 bytes) as a sensitivity.
+    """
+    capped = study.endswith(MTU_SUFFIX)
+    study = study[:-len(MTU_SUFFIX)] if capped else study
     paths = pd.read_csv(DATASET_PATH).head(N_PATHS).to_dict("records")
+    if capped:
+        paths = [dict(p, handshake_datagram_bytes=0) for p in paths]
     tasks = []
-    if study == "ch":
+    if study == "measured":
+        out, extra_fields = MEASURED_OUT, ["role", "client_hello_crypto_bytes", "server_flight_bytes"]
+        for p in paths:
+            for role, cid in MEASURED_ROLES.items():
+                pid = measured_profile_id(cid)
+                for m in MEASURED_MECHANISMS:
+                    for s in range(N_SEEDS):
+                        tasks.append((study, p, pid, m, s, {
+                            "role": role, "client_hello_crypto_bytes": MEASURED_CLIENT_HELLO[pid],
+                            "server_flight_bytes": PROFILES[pid].total_bytes}))
+    elif study == "ch":
         out, extra_fields = CH_OUT, ["client_hello_crypto_bytes"]
         for p in paths:
             for prof in ["P0", "P1", "P2", "P3"]:
@@ -118,7 +197,8 @@ def _sweep(study):
                             tasks.append((study, p, pid, m, s, {
                                 "base_profile": base, "cert_reduction": red,
                                 "server_flight_bytes": PROFILES[pid].total_bytes}))
-    print(f"[INFO] {study}: {len(tasks)} simulations", flush=True)
+    out = _out_path(out, capped)
+    print(f"[INFO] {study}{MTU_SUFFIX if capped else ''}: {len(tasks)} simulations", flush=True)
     t0 = time.time()
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=REQUIRED_RESULT_FIELDS + extra_fields)
@@ -186,6 +266,8 @@ def analyze():
     _analyze_cert(CERT_CH_OUT, CH_OUT,
                   "revision_cert_compression_realistic_ch_summary.csv",
                   "Certificate compression (R1.5), realistic two-datagram PQ ClientHello")
+    _analyze_measured()
+    _analyze_measured(capped=True)
 
 
 def _analyze_cert(path, zero_path, summary_name, title):
@@ -219,11 +301,43 @@ def _analyze_cert(path, zero_path, summary_name, title):
     print(f"=== {title} ===")
     print(out.round(3).to_string(index=False))
 
+
+def _analyze_measured(capped=False):
+    path = _out_path(MEASURED_OUT, capped)
+    if not os.path.exists(path):
+        return
+    d = pd.read_csv(path)
+    d["deadline_met"] = _bool(d["deadline_met"]).astype(float)
+    rows, comps = [], []
+    for role, s in [("all", d)] + list(d.groupby("role")):
+        rec = {"role": role}
+        if role != "all":
+            rec["server_flight_bytes"] = int(s.server_flight_bytes.iloc[0])
+            rec["client_hello_crypto_bytes"] = int(s.client_hello_crypto_bytes.iloc[0])
+        for m in MEASURED_MECHANISMS:
+            sm = s[s.mechanism == m]
+            rec[f"dcr_{m}"] = 100 * sm.deadline_met.mean()
+            rec[f"client_bytes_{m}"] = sm.actual_client_initial_wire_bytes.mean()
+        rows.append(rec)
+        for a, b in [("A1", "B1"), ("A1", "B3"), ("N-worst", "B1"), ("N-worst", "B3"),
+                     ("A2", "B1"), ("A3", "A1")]:
+            dm, lo, hi = _paired(s, a, b)
+            comps.append({"role": role, "comparison": f"{a}_vs_{b}", "diff_pp": dm,
+                          "ci_low": lo, "ci_high": hi})
+    summ, comps = pd.DataFrame(rows), pd.DataFrame(comps)
+    tag = "_pathmtu" if capped else ""
+    summ.to_csv(os.path.join(RESULTS_DIR, f"revision_measured_profiles_summary{tag}.csv"), index=False)
+    comps.to_csv(os.path.join(RESULTS_DIR, f"revision_measured_profiles_paired{tag}.csv"), index=False)
+    print(f"=== Measured handshake sizes (validation){', path-MTU handshake datagrams' if capped else ''} ===")
+    print(summ.round(3).to_string(index=False))
+    print(comps.round(3).to_string(index=False))
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else "analyze"
-    if arg in ("ch", "cert", "certch"):
+    if arg.replace(MTU_SUFFIX, "") in ("ch", "cert", "certch", "measured"):
         _sweep(arg)
     elif arg == "all":
-        _sweep("ch"); _sweep("cert"); _sweep("certch"); analyze()
+        _sweep("ch"); _sweep("cert"); _sweep("certch"); _sweep("measured"); analyze()
     else:
         analyze()

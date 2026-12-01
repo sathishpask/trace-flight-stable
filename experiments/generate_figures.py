@@ -157,7 +157,7 @@ def draw_fig1():
         (0.15, 0.78, 2.20, 1.70, "Inputs", "Path and server flight", COLORS["dark"]),
         (2.85, 0.78, 2.25, 1.70, "Initial credit", "ceil(Ws / 3), valid datagrams", COLORS["primary"]),
         (5.60, 0.78, 2.30, 1.70, "Send controls", "Range order, then copies", COLORS["warning"]),
-        (8.25, 0.78, 2.20, 1.70, "Row checks", "Amplification, window, MTU", COLORS["secondary"]),
+        (8.25, 0.78, 2.20, 1.70, "Row checks", "Amplification, window, size", COLORS["secondary"]),
     ]
     for spec in stages:
         _box(ax, *spec)
@@ -308,7 +308,7 @@ def draw_fig4():
     ax.set_ylim(0, 2.7)
     steps = [
         (0.15, "Simulator", "160,000 rows\none CSV per sweep", COLORS["dark"]),
-        (2.85, "Validation", "Amplification, window,\nMTU counters", COLORS["primary"]),
+        (2.85, "Validation", "Amplification, window,\ndatagram-size counters", COLORS["primary"]),
         (5.55, "Comparisons", "Paired by path,\nprofile, and seed", COLORS["accent"]),
         (8.15, "Figures", "Drawn from the CSV\nnot from typed constants", COLORS["secondary"]),
     ]
@@ -585,7 +585,7 @@ def draw_fig11():
     colors = [COLORS["neutral"], COLORS["primary"], COLORS["danger"], COLORS["secondary"]]
     bars = axes[0].bar(x, dcr_rates, color=colors, width=0.72)
     _label_bars(axes[0], bars, lambda h: f"{h:.1f}")
-    axes[0].set_ylim(50, 100)
+    axes[0].set_ylim(0, 105)
     axes[0].set_ylabel("Deadline completion (%)")
     axes[0].set_title("Completion, P2", loc="left")
     bars = axes[1].bar(x, dup_bytes, color=colors, width=0.72)
@@ -621,9 +621,9 @@ def draw_fig12():
 
     fig, axes = plt.subplots(1, 3, figsize=(10.4, 3.7))
     series = [
-        (dcr_vals, "Deadline completion", "Percent", COLORS["primary"], "{:.1f}", 70, 90),
+        (dcr_vals, "Deadline completion", "Percent", COLORS["primary"], "{:.1f}", 0, 105),
         (oh_vals, "Padding plus copies", "Bytes", COLORS["warning"], "{:.0f}", 0, None),
-        (med_vals, "Median success latency", "Milliseconds", COLORS["accent"], "{:.0f}", 80, 160),
+        (med_vals, "Median success latency", "Milliseconds", COLORS["accent"], "{:.0f}", 0, None),
     ]
     x = np.arange(len(labels))
     for ax, (vals, title, ylabel, color, fmt, ymin, ymax) in zip(axes, series):

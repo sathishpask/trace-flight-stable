@@ -9,6 +9,24 @@ and adaptive padding.
 import math
 
 DEFAULT_CFB_SCREENING_TRIALS = 100
+HANDSHAKE_DATAGRAM_BYTES = 1200
+
+
+def handshake_datagram_bytes(path_row):
+    """Datagram size used during the handshake.
+
+    QUIC endpoints send 1,200-byte datagrams until path-MTU discovery has
+    completed (RFC 9000, 14), which does not happen before the handshake
+    ends, so the handshake datagram is min(path MTU, 1200) and the initial
+    congestion window is min(10 x 1200, max(2 x 1200, 14720)) = 12,000 bytes
+    (RFC 9002, 7.2).  A path row may set ``handshake_datagram_bytes`` to 0 to
+    use the full path MTU instead (the submitted version's model).
+    """
+    mtu = int(path_row["mtu_est_bytes"])
+    cap = path_row.get("handshake_datagram_bytes", HANDSHAKE_DATAGRAM_BYTES)
+    if cap is None or cap != cap or int(cap) <= 0:
+        return mtu
+    return min(mtu, int(cap))
 DEFAULT_CFB_CONFIRMATION_TRIALS = 500
 
 
@@ -255,8 +273,9 @@ def estimate_cfb_record(path_row, profile, reliability=0.90, deadline_ms=None,
     """
     profile_total = profile.total_bytes
     deadline = deadline_ms if deadline_ms is not None else path_row.get("deadline_ms", 300.0)
-    pad = get_adaptive_padding(profile_total, path_row["mtu_est_bytes"])
-    search = sorted(candidates or cfb_candidate_bytes(profile, path_row["mtu_est_bytes"]), reverse=True)
+    mtu = handshake_datagram_bytes(path_row)
+    pad = get_adaptive_padding(profile_total, mtu)
+    search = sorted(candidates or cfb_candidate_bytes(profile, mtu), reverse=True)
     screen_seeds = [seed_base_screen + k for k in range(K_screen)]
     confirm_seeds = [seed_base_confirm + k for k in range(K_final)]
 

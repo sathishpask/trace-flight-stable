@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
   "total_pilot_rows": 12800,
-  "elapsed_seconds": 2.273505449295044,
+  "elapsed_seconds": 2.2719099521636963,
   "pytest_failures": 0,
   "mtu_violations": 0,
   "initial_datagram_min_size_violations": 0,
@@ -21,17 +21,17 @@
   "global_rng_contamination": 0,
   "deadline_met_completion_time_violations": 0,
   "deadline_met_eventual_completion_violations": 0,
-  "dcr": 0.893359375,
-  "eventual_completion_rate": 0.995078125,
+  "dcr": 0.893828125,
+  "eventual_completion_rate": 0.992421875,
   "deadline_success_latency": {
-    "median": 104.17771616117608,
-    "p95": 260.76283902216085,
-    "p99": 287.49759335315923
+    "median": 108.67314872816816,
+    "p95": 263.2712981367059,
+    "p99": 286.86800829491773
   },
   "eventual_completion_latency": {
-    "median": 126.49177314707015,
-    "p95": 436.3097208854664,
-    "p99": 682.4590486471509
+    "median": 129.69879302873815,
+    "p95": 421.17032235378895,
+    "p99": 700.6808138523451
   },
   "queue_drops_by_mechanism": {
     "A1": 0,
@@ -45,27 +45,27 @@
   },
   "retry_completion_statistics": {
     "label": "Retry",
-    "dcr": 0.85625,
-    "eventual_completion_rate": 0.9925,
+    "dcr": 0.86125,
+    "eventual_completion_rate": 0.98,
     "deadline_success_latency": {
-      "median": 144.21998750718282,
-      "p95": 267.47613914206846,
-      "p99": 287.7525856112677
+      "median": 146.39854483408192,
+      "p95": 270.50529028589375,
+      "p99": 287.38267551971575
     },
     "queue_drops": 0,
     "padding_wire_mean": 0.0,
     "requested_padding_wire_mean": 0.0,
     "actual_padding_wire_mean": 0.0,
     "duplicate_wire_mean": 0.0,
-    "pto_mean": 0.1325
+    "pto_mean": 0.11125
   },
   "requested_vs_actual_padding_summary": {
     "A1": {
       "label": "Adaptive padding",
-      "required_client_wire_mean": 3445.0,
-      "actual_client_initial_wire_mean": 3778.675,
-      "requested_padding_wire_mean": 2245.0,
-      "actual_padding_wire_mean": 2578.675
+      "required_client_wire_mean": 3462.0,
+      "actual_client_initial_wire_mean": 4200.0,
+      "requested_padding_wire_mean": 2262.0,
+      "actual_padding_wire_mean": 3000.0
     },
     "A2": {
       "label": "Completion-aware recovery scheduler",
@@ -76,10 +76,10 @@
     },
     "A3": {
       "label": "Full TRACE-FLIGHT",
-      "required_client_wire_mean": 3445.0,
-      "actual_client_initial_wire_mean": 3778.675,
-      "requested_padding_wire_mean": 2245.0,
-      "actual_padding_wire_mean": 2578.675
+      "required_client_wire_mean": 3462.0,
+      "actual_client_initial_wire_mean": 4200.0,
+      "requested_padding_wire_mean": 2262.0,
+      "actual_padding_wire_mean": 3000.0
     },
     "B1": {
       "label": "Default QUIC",
@@ -120,28 +120,28 @@
   "by_mechanism": {
     "A1": {
       "label": "Adaptive padding",
-      "dcr": 0.92125,
-      "eventual_completion_rate": 0.996875,
+      "dcr": 0.935625,
+      "eventual_completion_rate": 0.995,
       "deadline_success_latency": {
-        "median": 82.4188882772712,
-        "p95": 223.8722584038195,
-        "p99": 281.1146634153802
+        "median": 83.56084603053026,
+        "p95": 226.81941147164443,
+        "p99": 278.0857337448989
       },
       "queue_drops": 0,
-      "padding_wire_mean": 2578.675,
-      "requested_padding_wire_mean": 2245.0,
-      "actual_padding_wire_mean": 2578.675,
+      "padding_wire_mean": 3000.0,
+      "requested_padding_wire_mean": 2262.0,
+      "actual_padding_wire_mean": 3000.0,
       "duplicate_wire_mean": 0.0,
-      "pto_mean": 0.126875
+      "pto_mean": 0.105625
     },
     "A2": {
       "label": "Completion-aware recovery scheduler",
-      "dcr": 0.88625,
-      "eventual_completion_rate": 0.99375,
+      "dcr": 0.883125,
+      "eventual_completion_rate": 0.993125,
       "deadline_success_latency": {
-        "median": 121.65604908999823,
-        "p95": 264.84756291287783,
-        "p99": 292.1716655461234
+        "median": 133.16733187192546,
+        "p95": 262.6442999984228,
+        "p99": 288.67464566932256
       },
       "queue_drops": 0,
       "padding_wire_mean": 0.0,
@@ -152,107 +152,107 @@
     },
     "A3": {
       "label": "Full TRACE-FLIGHT",
-      "dcr": 0.92375,
-      "eventual_completion_rate": 0.996875,
+      "dcr": 0.938125,
+      "eventual_completion_rate": 0.995,
       "deadline_success_latency": {
-        "median": 82.45280956796134,
-        "p95": 220.75610874545828,
-        "p99": 279.13327297742904
+        "median": 83.64143449974793,
+        "p95": 227.09010871166953,
+        "p99": 276.5813331365325
       },
       "queue_drops": 0,
-      "padding_wire_mean": 2578.675,
-      "requested_padding_wire_mean": 2245.0,
-      "actual_padding_wire_mean": 2578.675,
-      "duplicate_wire_mean": 33.47125,
-      "pto_mean": 0.1225
+      "padding_wire_mean": 3000.0,
+      "requested_padding_wire_mean": 2262.0,
+      "actual_padding_wire_mean": 3000.0,
+      "duplicate_wire_mean": 47.37,
+      "pto_mean": 0.103125
     },
     "B1": {
       "label": "Default QUIC",
-      "dcr": 0.88375,
-      "eventual_completion_rate": 0.99375,
+      "dcr": 0.884375,
+      "eventual_completion_rate": 0.993125,
       "deadline_success_latency": {
-        "median": 121.45899424787764,
-        "p95": 264.98853248070134,
-        "p99": 293.0049036875987
+        "median": 133.27642577195417,
+        "p95": 264.3321360019453,
+        "p99": 288.68387021162766
       },
       "queue_drops": 0,
       "padding_wire_mean": 0.0,
       "requested_padding_wire_mean": 0.0,
       "actual_padding_wire_mean": 0.0,
       "duplicate_wire_mean": 0.0,
-      "pto_mean": 0.1125
+      "pto_mean": 0.111875
     },
     "B2": {
       "label": "Fixed 2,400-byte Initial flight",
-      "dcr": 0.920625,
-      "eventual_completion_rate": 0.9975,
+      "dcr": 0.925625,
+      "eventual_completion_rate": 0.995,
       "deadline_success_latency": {
-        "median": 115.56542587844558,
-        "p95": 262.2572971582469,
-        "p99": 283.7239759416533
+        "median": 130.88648008491901,
+        "p95": 265.6720761715525,
+        "p99": 283.8899507636933
       },
       "queue_drops": 0,
       "padding_wire_mean": 1200.0,
       "requested_padding_wire_mean": 1200.0,
       "actual_padding_wire_mean": 1200.0,
       "duplicate_wire_mean": 0.0,
-      "pto_mean": 0.09125
+      "pto_mean": 0.105625
     },
     "B3": {
       "label": "Fixed 3,600-byte Initial flight",
-      "dcr": 0.910625,
-      "eventual_completion_rate": 0.996875,
+      "dcr": 0.9325,
+      "eventual_completion_rate": 0.995,
       "deadline_success_latency": {
-        "median": 87.69412177671961,
-        "p95": 254.05108097781894,
-        "p99": 283.0983316002698
+        "median": 93.39590177764146,
+        "p95": 255.94445214062299,
+        "p99": 276.9568676535131
       },
       "queue_drops": 0,
       "padding_wire_mean": 2400.0,
       "requested_padding_wire_mean": 2400.0,
       "actual_padding_wire_mean": 2400.0,
       "duplicate_wire_mean": 0.0,
-      "pto_mean": 0.141875
+      "pto_mean": 0.105625
     },
     "B4": {
       "label": "Retry",
-      "dcr": 0.85625,
-      "eventual_completion_rate": 0.9925,
+      "dcr": 0.86125,
+      "eventual_completion_rate": 0.98,
       "deadline_success_latency": {
-        "median": 144.21998750718282,
-        "p95": 267.47613914206846,
-        "p99": 287.7525856112677
+        "median": 146.39854483408192,
+        "p95": 270.50529028589375,
+        "p99": 287.38267551971575
       },
       "queue_drops": 0,
       "padding_wire_mean": 0.0,
       "requested_padding_wire_mean": 0.0,
       "actual_padding_wire_mean": 0.0,
       "duplicate_wire_mean": 0.0,
-      "pto_mean": 0.1325
+      "pto_mean": 0.11125
     },
     "B5": {
       "label": "Duplicate-all",
-      "dcr": 0.844375,
-      "eventual_completion_rate": 0.9925,
+      "dcr": 0.79,
+      "eventual_completion_rate": 0.993125,
       "deadline_success_latency": {
-        "median": 140.6360793051811,
-        "p95": 271.29440985881615,
-        "p99": 288.81110484200013
+        "median": 129.58573536237765,
+        "p95": 280.39402486194325,
+        "p99": 297.1491398604726
       },
       "queue_drops": 0,
       "padding_wire_mean": 0.0,
       "requested_padding_wire_mean": 0.0,
       "actual_padding_wire_mean": 0.0,
-      "duplicate_wire_mean": 7706.370478779022,
-      "pto_mean": 0.039375
+      "duplicate_wire_mean": 7402.464212654582,
+      "pto_mean": 0.065
     }
   },
   "scheduler_effect_controlled": {
-    "A2_minus_B1_dcr": 0.0024999999999999467
+    "A2_minus_B1_dcr": -0.0012499999999999734
   },
   "redundancy_effect_controlled": {
     "A3_minus_A1_dcr": 0.0024999999999999467
   },
   "pytest_output_file": "validation\\pytest_output.txt",
-  "pytest_summary": "46 passed in 1.24s"
+  "pytest_summary": "50 passed in 1.22s"
 }

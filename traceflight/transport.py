@@ -13,7 +13,8 @@ from traceflight.models import Packet, Event, PROFILES
 from traceflight.link import get_serialization_delay, simulate_packet_loss
 from traceflight.algorithms import (
     merge_intervals, subtract_intervals, is_range_complete,
-    score_crypto_ranges, recovery_score_segment, should_duplicate_packet
+    score_crypto_ranges, recovery_score_segment, should_duplicate_packet,
+    handshake_datagram_bytes,
 )
 from traceflight.packetization import (
     MIN_INITIAL_DATAGRAM_WIRE_BYTES,
@@ -33,7 +34,8 @@ class Simulator:
         self.rtt_p95          = path_row["rtt_p95_ms"]
         self.jitter           = path_row["jitter_ms"]
         self.loss_rate        = path_row["loss_rate"]
-        self.mtu              = path_row["mtu_est_bytes"]
+        self.path_mtu         = path_row["mtu_est_bytes"]
+        self.mtu              = handshake_datagram_bytes(path_row)
         self.loss_model       = path_row.get("loss_model", "independent")
         self.burst_loss_gb    = path_row.get("burst_loss_gb", 0.0)
         self.bandwidth_mbps   = path_row.get("bandwidth_mbps", 10.0)
@@ -52,7 +54,8 @@ class Simulator:
         self.current_time = 0.0
 
         # Private RNG
-        self.rng = random.Random(self.seed)
+        # keyed by path and seed: no random draws are shared across paths
+        self.rng = random.Random(f"{self.path_id}-{self.seed}")
 
         # Anti-amplification
         self.client_bytes_received_by_server = 0.0
@@ -152,10 +155,38 @@ class Simulator:
         # padded to the 1,200-byte minimum, and the server needs all of them.
         self.client_hello_crypto_bytes = None
 
-        # Gilbert-Elliott state
-        self.ge_state        = 0
+        # Gilbert-Elliott state, one independent chain per direction.
+        # Each direction has its own loss RNG and starts from the chain's
+        # stationary distribution.  (The submitted version used one chain for
+        # both directions, starting in the good state and sharing the main
+        # RNG, so every extra client datagram moved the chain towards a loss
+        # burst just before the server flight.  Set ``shared_loss_chain`` to
+        # True to reproduce that model.)  The loss RNGs are keyed by path and
+        # seed, so loss realizations are independent across paths; with the
+        # shared RNG, seed index k drew the same loss sequence on all paths.
         self.p_good_to_bad   = 0.02
         self.p_bad_to_good   = 0.40
+        self.shared_loss_chain = False
+        self._loss_rng = {
+            "c2s": random.Random(f"{self.path_id}-{self.seed}-loss-c2s"),
+            "s2c": random.Random(f"{self.path_id}-{self.seed}-loss-s2c"),
+        }
+        p_bad = self.p_good_to_bad / (self.p_good_to_bad + self.p_bad_to_good)
+        self._ge = {d: int(r.random() < p_bad) for d, r in self._loss_rng.items()}
+        self.ge_state        = 0   # shared chain (legacy model only)
+
+    def _packet_lost(self, direction):
+        """Loss draw for one datagram; ``direction`` is 'c2s' or 's2c'."""
+        if self.shared_loss_chain:
+            lost, self.ge_state = simulate_packet_loss(
+                self.loss_rate, self.loss_model, self.ge_state,
+                self.p_good_to_bad, self.p_bad_to_good, self.burst_loss_gb, self.rng)
+            return lost
+        lost, self._ge[direction] = simulate_packet_loss(
+            self.loss_rate, self.loss_model, self._ge[direction],
+            self.p_good_to_bad, self.p_bad_to_good, self.burst_loss_gb,
+            self._loss_rng[direction])
+        return lost
 
     def _add(self, time, etype, data):
         heapq.heappush(self.events, Event(time, etype, data))
@@ -289,11 +320,7 @@ class Simulator:
         })
 
         arrival = tx_end + self._prop_delay()
-        is_lost, new_ge = simulate_packet_loss(
-            self.loss_rate, self.loss_model, self.ge_state,
-            self.p_good_to_bad, self.p_bad_to_good, self.burst_loss_gb, self.rng
-        )
-        self.ge_state = new_ge
+        is_lost = self._packet_lost("s2c")
         if not is_lost:
             self._add(arrival, "RX_PACKET", packet)
         return True
@@ -333,11 +360,7 @@ class Simulator:
             self.ack_datagrams += 1
 
         arrival = tx_end + self._prop_delay()
-        is_lost, new_ge = simulate_packet_loss(
-            self.loss_rate, self.loss_model, self.ge_state,
-            self.p_good_to_bad, self.p_bad_to_good, self.burst_loss_gb, self.rng
-        )
-        self.ge_state = new_ge
+        is_lost = self._packet_lost("c2s")
         if not is_lost:
             self._add(arrival, "RX_PACKET", packet)
         return True
