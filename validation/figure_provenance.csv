@@ -1,13 +1,13 @@
-figure_id,source_file,source_columns,filters,aggregation,statistical_method,output_file
-fig1,static-design,none,none,diagram,not statistical,C:\Project\trace\trace-flight-stable\figures\fig1_architecture.png
-fig2,C:\Project\trace\trace-flight-stable\experiments\results\fig2_timeline.json,"timeline,duration,deadline_met","p0,p2_def,p2_tf",timeline events,not statistical,C:\Project\trace\trace-flight-stable\figures\fig2_timeline.png
-fig3,static-profile-spec,P2 dependency edges,profile P2,dependency graph,not statistical,C:\Project\trace\trace-flight-stable\figures\fig3_depgraph.png
-fig4,static-design,none,none,workflow diagram,not statistical,C:\Project\trace\trace-flight-stable\figures\fig4_workflow.png
-fig5,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"mechanism,profile_id,deadline_met,completion_time_ms",profile_id=P2; deadline_met=True,empirical CDF,conditional deadline-success latency,C:\Project\trace\trace-flight-stable\figures\fig5_scheduling.png
-fig6,static-design,none,none,pipeline diagram,not statistical,C:\Project\trace\trace-flight-stable\figures\fig6_pipeline.png
-fig7,C:\Project\trace\trace-flight-stable\experiments\results\fig7_validation.csv;C:\Project\trace\trace-flight-stable\experiments\results\fig7_convergence.csv,"loss_rate,observed_deadline_miss_after_recovery,first_flight_packet_loss_upper_bound,sample_size,ci_width",controlled P2,upper-bound curve and observed recovered deadline misses,not expected to coincide; bootstrap CI width shown separately,C:\Project\trace\trace-flight-stable\figures\fig7_validation.png
-fig8,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"profile_id,loss_rate,deadline_met","mechanism=B1; loss bins <=0.5, 0.5-1, 1-2, 2-5, >5 percent",mean within loss bin,DCR=mean(deadline_met),C:\Project\trace\trace-flight-stable\figures\fig8_heatmap.png
-fig9,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"cfb_predicted_probability,deadline_met,path_id",mechanism=A3/B1; profile_id=P2,binned mean,calibration curve,C:\Project\trace\trace-flight-stable\figures\fig9_cfb_calibration.png
-fig10,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"mechanism,profile_id,amplification_blocked_time_ms,actual_padding_wire_bytes,padding_wire_bytes",profile_id=P2,mean by mechanism,descriptive mean,C:\Project\trace\trace-flight-stable\figures\fig10_padding.png
-fig11,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"mechanism,profile_id,deadline_met,duplicate_wire_bytes",profile_id=P2,mean by mechanism,DCR=mean(deadline_met),C:\Project\trace\trace-flight-stable\figures\fig11_scheduler.png
-fig12,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"mechanism,profile_id,deadline_met,actual_padding_wire_bytes,duplicate_wire_bytes,completion_time_ms",profile_id=P2; median uses deadline_met=True,"mean DCR, mean extra bytes, median success latency",conditional deadline-success latency,C:\Project\trace\trace-flight-stable\figures\fig12_ablation.png
+figure_id,source_file,source_columns,filters,aggregation,output_file
+Fig1,C:\Project\trace\trace-flight-stable\experiments\results\fig2_timeline.json,"timeline,duration,deadline_met","p0,p2_def,p2_tf",timeline events,C:\Project\trace\manuscript\figs\Fig1.eps
+Fig2,static-profile-spec,P2 dependency edges,profile P2,dependency graph,C:\Project\trace\manuscript\figs\Fig2.eps
+Fig3,static-design,none,none,diagram,C:\Project\trace\manuscript\figs\Fig3.eps
+Fig4,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"mechanism,profile_id,deadline_met,completion_time_ms",P2; deadline_met,empirical CDF,C:\Project\trace\manuscript\figs\Fig4.eps
+Fig5,static-design,none,none,design diagram,C:\Project\trace\manuscript\figs\Fig5.eps
+Fig6,C:\Project\trace\trace-flight-stable\experiments\results\fig7_validation.csv;C:\Project\trace\trace-flight-stable\experiments\results\fig7_convergence.csv,"loss bound, misses, CI width",controlled P2,curve and points,C:\Project\trace\manuscript\figs\Fig6.eps
+Fig7,static-design,none,none,workflow diagram,C:\Project\trace\manuscript\figs\Fig7.eps
+Fig8,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"profile_id,loss_rate,deadline_met",B1; loss bins,mean DCR per bin,C:\Project\trace\manuscript\figs\Fig8.eps
+Fig9,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"deadline_met,padding,duplicate,completion_time_ms","P2; B1,A1,A2,A3",means and median,C:\Project\trace\manuscript\figs\Fig9.eps
+Fig10,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"deadline_met,duplicate_wire_bytes","P2; B1,A2,B5,A3",means,C:\Project\trace\manuscript\figs\Fig10.eps
+Fig11,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"amplification_blocked_time_ms,actual_padding_wire_bytes","P2; B1-B4,A1",means,C:\Project\trace\manuscript\figs\Fig11.eps
+Fig12,C:\Project\trace\trace-flight-stable\experiments\results\pq_flighttrace.csv,"cfb_predicted_probability,deadline_met,path_id",A3/B1; P2,binned calibration,C:\Project\trace\manuscript\figs\Fig12.eps
